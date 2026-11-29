@@ -42,9 +42,9 @@ Output: []
 ## Solution
 
 **Language:** C++  
-**Runtime:** 1 ms (beats 51.45%)  
-**Memory:** 15.8 MB (beats 66.98%)  
-**Submitted:** 2026-11-29T14:38:49.714Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 16 MB (beats 14.98%)  
+**Submitted:** 2026-11-29T14:40:55.407Z  
 
 ```cpp
 /**
