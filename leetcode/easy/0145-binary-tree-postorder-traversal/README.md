@@ -50,9 +50,9 @@ Given the `root` of a binary tree, return  *the postorder traversal of its node
 ## Solution
 
 **Language:** C++  
-**Runtime:** 1 ms (beats 15.64%)  
-**Memory:** 10.7 MB (beats 96.38%)  
-**Submitted:** 2026-12-01T16:30:18.649Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 11 MB (beats 64.73%)  
+**Submitted:** 2026-12-01T16:30:29.358Z  
 
 ```cpp
 /**
