@@ -81,7 +81,7 @@ Every subject has at least $35$ marks, but the total is $105$, which is less tha
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:22:44.137Z  
+**Submitted:** 2026-12-02T15:24:00.043Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
@@ -92,8 +92,10 @@ int main() {
 	cin>>A;
 	cin>>B;
 	cin>>C;
-	if(A>35 && B>35 && C>35){
-	    cout<<"Pass"<<endl;
+	if(A>=35 && B>=35 && C>=35){
+	    if((A+B+C)>120){
+	        cout<<"Pass"<<endl;
+	    }
 	    
 	}
 	else{
