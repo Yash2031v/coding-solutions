@@ -65,17 +65,31 @@ xxxxyyzzzz
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:34:33.815Z  
+**Submitted:** 2026-12-02T15:38:17.508Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 using namespace std;
-
 int main() {
-	// your code goes here
-
+    int t; 
+    cin >> t;
+    while(t--) {
+        int n; string s;
+        cin>>n>>s;
+        int res = 0,streak = 1;
+        for(int i=1;i<n;i++) {
+            if(s[i]== s[i-1]) {
+                streak++;
+            }else {
+                res +=streak /3;
+                streak=1;
+            }
+        }
+        res+=streak/3; 
+        cout<< res<< "\n";
+    }
+    return 0;
 }
-
 ```
 
 ---
