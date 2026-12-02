@@ -74,17 +74,73 @@ Alice
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:55:56.870Z  
+**Submitted:** 2026-12-02T16:04:42.085Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-	// your code goes here
-
+void solve() {
+    int n;
+    long long k;
+    cin >> n >> k;
+    vector<long long> a(n);
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+    }
+    vector<bool> blocked(n, false);
+    for (int i = 0; i < n; i++) {
+        if (a[i] == 1) continue;
+        for (int j = i + 1; j < n; j++) {
+            if (a[j] == 1) continue;
+            if (gcd(a[i], a[j]) > 1) {
+                blocked[i] = true;
+                blocked[j] = true;
+            }
+        }
+    }
+    long long lcm_b = 1;
+    vector<long long> good;
+    for (int i = 0; i < n; i++) {
+        if (a[i] == 1) continue;
+        if (blocked[i]) {
+            if (lcm_b <= k) {
+                long long g = gcd(lcm_b, a[i]);
+                if (lcm_b / g > k / a[i]) {
+                    lcm_b = k + 1;
+                } else {
+                    lcm_b = (lcm_b / g) * a[i];
+                }
+            }
+        } else {
+            good.push_back(a[i]);
+        }
+    }
+    if(good.empty()||good.size() % 2 ==0||lcm_b>k) {
+        cout << "Bob\n";
+        return;
+    }
+    sort(good.begin(), good.end());
+    long long prod = lcm_b;
+    for (size_t i = 0; i + 1 < good.size(); i++) {
+        if (prod > k / good[i]) {
+            cout << "Bob\n";
+            return;
+        }
+        prod *= good[i];
+    }
+    cout << "Alice\n";
 }
-
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int t;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
+    return 0;
+}
 ```
 
 ---
