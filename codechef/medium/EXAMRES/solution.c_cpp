@@ -1,19 +1,15 @@
-#include <bits/stdc++.h>
+#include <iostream>
 using namespace std;
 
 int main() {
-	int A,B,C;
-	cin>>A;
-	cin>>B;
-	cin>>C;
-	if(A>=35 && B>=35 && C>=35){
-	    if((A+B+C)>120){
-	        cout<<"Pass"<<endl;
-	    }
-	    
-	}
-	else{
-	    cout<<"Fail"<<endl;
-	}
+    int A, B, C;
+    cin >> A >> B >> C;
 
+    if (A >= 35 && B >= 35 && C >= 35 && (A + B + C) >= 120) {
+        cout << "Pass" << endl;
+    } else {
+        cout << "Fail" << endl;
+    }
+
+    return 0;
 }
