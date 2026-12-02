@@ -48,8 +48,8 @@ Output: 1
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 31.2 MB (beats 95.24%)  
-**Submitted:** 2026-10-05T06:43:06.361Z  
+**Memory:** 31.2 MB (beats 50.31%)  
+**Submitted:** 2026-12-02T16:52:29.348Z  
 
 ```cpp
 /**
@@ -65,25 +65,21 @@ Output: 1
  */
 class Solution {
 public:
-    int countleft(TreeNode* root){
-        if(root==NULL)
-            return 0;
-        return 1+countleft(root->left);
-    }
-    int countright(TreeNode* root){
-        if(root==NULL)
-            return 0;
-        return 1+countright(root->right);
-    }
     int countNodes(TreeNode* root) {
-        if(root==NULL)
-            return 0;
-        int lh = countleft(root);
-        int rh = countright(root);
-        if(lh==rh){
-            return ((1<<rh)-1);
+        if(!root) return 0;
+        int l = 0, r = 0;
+        TreeNode* curr=root;
+        while(curr) {
+            l++;
+            curr=curr->left;
         }
-        return 1+countNodes(root->left)+countNodes(root->right);
+        curr=root;
+        while(curr) {
+            r++;
+            curr=curr->right;
+        }
+        if(l == r) return (1 << l) - 1;
+        return 1 + countNodes(root->left) + countNodes(root->right);
     }
 };
 ```
