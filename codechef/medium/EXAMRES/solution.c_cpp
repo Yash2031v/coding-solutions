@@ -1,0 +1,17 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	int A,B,C;
+	cin>>A;
+	cin>>B;
+	cin>>C;
+	if(A>35 && B>35 && C>35){
+	    cout<<"Pass"<<endl;
+	    
+	}
+	else{
+	    cout<<"Fail"<<endl;
+	}
+
+}
