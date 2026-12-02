@@ -11,24 +11,20 @@
  */
 class Solution {
 public:
-    int countleft(TreeNode* root){
-        if(root==NULL)
-            return 0;
-        return 1+countleft(root->left);
-    }
-    int countright(TreeNode* root){
-        if(root==NULL)
-            return 0;
-        return 1+countright(root->right);
-    }
     int countNodes(TreeNode* root) {
-        if(root==NULL)
-            return 0;
-        int lh = countleft(root);
-        int rh = countright(root);
-        if(lh==rh){
-            return ((1<<rh)-1);
+        if(!root) return 0;
+        int l = 0, r = 0;
+        TreeNode* curr=root;
+        while(curr) {
+            l++;
+            curr=curr->left;
         }
-        return 1+countNodes(root->left)+countNodes(root->right);
+        curr=root;
+        while(curr) {
+            r++;
+            curr=curr->right;
+        }
+        if(l == r) return (1 << l) - 1;
+        return 1 + countNodes(root->left) + countNodes(root->right);
     }
 };
