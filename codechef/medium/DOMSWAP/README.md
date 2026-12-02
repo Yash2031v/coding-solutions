@@ -71,17 +71,39 @@ In total, $6 + 2 + 3 = 11$ pairs change.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:54:57.922Z  
+**Submitted:** 2026-12-02T16:02:32.669Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 using namespace std;
-
 int main() {
-	// your code goes here
+    int t;
+    cin >>t;
+    while (t> 0) {
+        int n,x,y;
+        cin >>n>>x>>y;
+        vector<long long>a(n+1);
+        vector<long long>b(n+ 1);
+        for (int i = 1;i<=n; i++) {
+            cin >> a[i];}
+        for (int i = 1;i <= n; i++) {
+            cin >>b[i];
+        }
+        long long low= min(b[x], b[y]);
+        long long high =max(b[x], b[y]);
+        long long sum= 0;
+        for (int i =1;i <= n; i++) {
+            if (b[i] >low && b[i] < high) {
+                sum = sum + a[i];
+            }
+        }
 
+        long long ans = (a[x] *a[y]) +((a[x] +a[y]) * sum);
+        cout << ans << endl;
+        t--;
+    }
+return 0;
 }
-
 ```
 
 ---
