@@ -63,39 +63,21 @@ In the end, $3$ lamps are on.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-02T15:33:21.767Z  
+**Submitted:** 2026-12-02T15:27:29.892Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 using namespace std;
 
 int main() {
-    int t;
-    cin>>t;
+	// your code goes here
+	int t;
+	cin>>t;
+	while(t--){
+	    int n;
+	    
+	}
 
-    while(t--){
-        int n;
-        cin>>n;
-        vector<int>lamp(n+1,0);
-        for(int k=1;k<=n;k++) {
-            for(int j=k;j<=n;j+=k){
-                lamp[j]=1-lamp[j];
-            }
-            if(k<n && lamp[k]==1) {
-                lamp[k+1]=1-lamp[k+1];
-            }
-        }
-
-        int count=0;
-
-        for(int i=1;i<=n;i++) {
-            if(lamp[i]==1) {
-                count++;
-            }
-        }
-        cout<<count<<endl;
-    }
-    return 0;
 }
 
 ```
