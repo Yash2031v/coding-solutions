@@ -6,8 +6,10 @@ int main() {
 	cin>>A;
 	cin>>B;
 	cin>>C;
-	if(A>35 && B>35 && C>35){
-	    cout<<"Pass"<<endl;
+	if(A>=35 && B>=35 && C>=35){
+	    if((A+B+C)>120){
+	        cout<<"Pass"<<endl;
+	    }
 	    
 	}
 	else{
