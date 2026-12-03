@@ -38,9 +38,9 @@ Output: false
 ## Solution
 
 **Language:** C++  
-**Runtime:** 1 ms (beats 50.78%)  
-**Memory:** 28.9 MB (beats 72.58%)  
-**Submitted:** 2026-12-03T16:44:17.417Z  
+**Runtime:** 23 ms (beats 4.77%)  
+**Memory:** 37.8 MB (beats 5.03%)  
+**Submitted:** 2026-12-03T17:02:27.088Z  
 
 ```cpp
 /**
@@ -56,16 +56,42 @@ Output: false
  */
 class Solution {
 public:
-    bool isSame(TreeNode* a,TreeNode* b){
-        if(a==NULL && b==NULL) return true;
-        if(a==NULL || b==NULL) return false;
-        if(a->val!=b->val) return false;
-        return (isSame(a->left,b->left) && isSame(a->right,b->right));
+    
+    void travers(TreeNode* root,vector<string>&ans){
+        if(root==NULL){
+            ans.push_back("#");
+            return;
+        }
+        ans.push_back(to_string(root->val));
+        travers(root->left,ans);
+        travers(root->right,ans);
+
     }
+    bool isSame(TreeNode* a,TreeNode* b){
+        vector<string>root;
+        travers(a,root);
+        vector<string>Sroot;
+        travers(b,Sroot);
+        int n=root.size();
+        int m = Sroot.size();
+        for(int i = 0; i <= n-m; i++) {
+            int j = 0;
+
+            while(j < m && root[i+j] == Sroot[j]) {
+                j++;
+            }
+            if(j == m) return true;
+        }
+
+    return false;
+}
+
     bool isSubtree(TreeNode* root, TreeNode* subRoot) {
-        if(root==NULL )return false;
+        if(root==NULL){
+            return false;
+        }
         if(isSame(root,subRoot)) return true;
-        return isSubtree(root->left, subRoot) || isSubtree(root->right, subRoot);
+        return false;
 
     }
 };
