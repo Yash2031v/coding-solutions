@@ -39,8 +39,8 @@ Output: false
 
 **Language:** C++  
 **Runtime:** 1 ms (beats 50.78%)  
-**Memory:** 28.7 MB (beats 90.38%)  
-**Submitted:** 2026-12-03T16:42:47.083Z  
+**Memory:** 28.9 MB (beats 72.58%)  
+**Submitted:** 2026-12-03T16:44:17.417Z  
 
 ```cpp
 /**
