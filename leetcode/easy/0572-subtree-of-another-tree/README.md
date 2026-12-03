@@ -38,9 +38,9 @@ Output: false
 ## Solution
 
 **Language:** C++  
-**Runtime:** 23 ms (beats 4.77%)  
-**Memory:** 37.8 MB (beats 5.03%)  
-**Submitted:** 2026-12-03T17:02:27.088Z  
+**Runtime:** 82 ms (beats 4.77%)  
+**Memory:** 73 MB (beats 5.03%)  
+**Submitted:** 2026-12-03T17:04:34.671Z  
 
 ```cpp
 /**
@@ -87,11 +87,11 @@ public:
 }
 
     bool isSubtree(TreeNode* root, TreeNode* subRoot) {
-        if(root==NULL){
-            return false;
-        }
-        if(isSame(root,subRoot)) return true;
-        return false;
+        if(subRoot == NULL) return true;
+        if(root == NULL) return false;
+        return isSame(root, subRoot) ||
+           isSubtree(root->left, subRoot) ||
+           isSubtree(root->right, subRoot);
 
     }
 };
