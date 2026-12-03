@@ -42,11 +42,11 @@ public:
 }
 
     bool isSubtree(TreeNode* root, TreeNode* subRoot) {
-        if(root==NULL){
-            return false;
-        }
-        if(isSame(root,subRoot)) return true;
-        return false;
+        if(subRoot == NULL) return true;
+        if(root == NULL) return false;
+        return isSame(root, subRoot) ||
+           isSubtree(root->left, subRoot) ||
+           isSubtree(root->right, subRoot);
 
     }
 };
