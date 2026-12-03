@@ -38,63 +38,96 @@ Output: false
 ## Solution
 
 **Language:** C++  
-**Runtime:** 82 ms (beats 4.77%)  
-**Memory:** 73 MB (beats 5.03%)  
-**Submitted:** 2026-12-03T17:04:34.671Z  
+**Runtime:** 16 ms (beats 4.77%)  
+**Memory:** 38.5 MB (beats 5.03%)  
+**Submitted:** 2026-12-03T17:08:11.950Z  
 
 ```cpp
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
- *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
- * };
- */
+
 class Solution {
 public:
-    
-    void travers(TreeNode* root,vector<string>&ans){
-        if(root==NULL){
+
+    void travers(TreeNode* root, vector<string>& ans) {
+        if(root == NULL) {
             ans.push_back("#");
             return;
         }
+
         ans.push_back(to_string(root->val));
-        travers(root->left,ans);
-        travers(root->right,ans);
 
+        travers(root->left, ans);
+        travers(root->right, ans);
     }
-    bool isSame(TreeNode* a,TreeNode* b){
-        vector<string>root;
-        travers(a,root);
-        vector<string>Sroot;
-        travers(b,Sroot);
-        int n=root.size();
-        int m = Sroot.size();
-        for(int i = 0; i <= n-m; i++) {
-            int j = 0;
 
-            while(j < m && root[i+j] == Sroot[j]) {
-                j++;
+    vector<int> buildLPS(vector<string>& pat) {
+        int m = pat.size();
+        vector<int> lps(m, 0);
+
+        int len = 0;
+        int i = 1;
+
+        while(i < m) {
+            if(pat[i] == pat[len]) {
+                len++;
+                lps[i] = len;
+                i++;
             }
-            if(j == m) return true;
+            else {
+                if(len != 0) {
+                    len = lps[len - 1];
+                }
+                else {
+                    lps[i] = 0;
+                    i++;
+                }
+            }
         }
 
-    return false;
-}
+        return lps;
+    }
+
+    bool KMP(vector<string>& text, vector<string>& pat) {
+        int n = text.size();
+        int m = pat.size();
+
+        vector<int> lps = buildLPS(pat);
+
+        int i = 0, j = 0;
+
+        while(i < n) {
+            if(text[i] == pat[j]) {
+                i++;
+                j++;
+            }
+
+            if(j == m) return true;
+
+            else if(i < n && text[i] != pat[j]) {
+                if(j != 0) {
+                    j = lps[j - 1];
+                }
+                else {
+                    i++;
+                }
+            }
+        }
+
+        return false;
+    }
 
     bool isSubtree(TreeNode* root, TreeNode* subRoot) {
         if(subRoot == NULL) return true;
         if(root == NULL) return false;
-        return isSame(root, subRoot) ||
-           isSubtree(root->left, subRoot) ||
-           isSubtree(root->right, subRoot);
 
+        vector<string> text, pat;
+
+        travers(root, text);
+        travers(subRoot, pat);
+
+        return KMP(text, pat);
     }
 };
+
 ```
 
 ---
