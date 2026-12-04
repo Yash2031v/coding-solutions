@@ -15,9 +15,10 @@ public:
         if(root==NULL )return true;
         queue<TreeNode*>q;
         q.push(root);
+        bool gotNull = false;
         while(!q.empty()){
             int size = q.size();
-            bool gotNull = false;
+            
             for(int i=0;i<size;i++){
                 TreeNode* r = q.front();
                 q.pop();
