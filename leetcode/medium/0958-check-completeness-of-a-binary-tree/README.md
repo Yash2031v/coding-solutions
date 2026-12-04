@@ -38,9 +38,9 @@ Explanation: The node with value 7 isn't as far left as possible.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8.1 MB  
-**Submitted:** 2026-12-04T17:50:22.085Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 13.8 MB (beats 50.57%)  
+**Submitted:** 2026-12-04T17:51:50.165Z  
 
 ```cpp
 /**
@@ -60,9 +60,10 @@ public:
         if(root==NULL )return true;
         queue<TreeNode*>q;
         q.push(root);
+        bool gotNull = false;
         while(!q.empty()){
             int size = q.size();
-            bool gotNull = false;
+            
             for(int i=0;i<size;i++){
                 TreeNode* r = q.front();
                 q.pop();
