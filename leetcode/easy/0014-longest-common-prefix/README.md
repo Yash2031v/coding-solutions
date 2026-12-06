@@ -41,8 +41,8 @@ Explanation: There is no common prefix among the input strings.
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 11.8 MB (beats 69.53%)  
-**Submitted:** 2026-12-06T09:01:13.244Z  
+**Memory:** 11.8 MB (beats 45.93%)  
+**Submitted:** 2026-12-06T09:01:24.123Z  
 
 ```cpp
 class Solution {
