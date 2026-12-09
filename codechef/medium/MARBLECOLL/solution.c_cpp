@@ -1,0 +1,34 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+void solve() {
+    int n;
+    cin >> n;
+    
+    vector<int> a(n);
+    int min_cost = 1e9;
+    
+    for (int i = 0; i < n; i++) {
+        cin >> a[i];
+        min_cost = min(min_cost, a[i]);   
+    }
+    
+    int total = 0;   
+    for (int i = 0; i < n; i++) {
+        total += min(a[i], 2 * min_cost);
+    }
+    
+    cout << total << "\n";
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    
+    int t;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
+    return 0;
+}
