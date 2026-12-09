@@ -61,17 +61,73 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:51:53.488Z  
+**Submitted:** 2026-12-09T15:53:14.951Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-	// your code goes here
+const long long INF = 4e18;
 
+void solve() {
+    int n, q;
+    cin >> n >> q;
+    
+    vector<long long> b(n + 1);
+    for (int i = 1; i <= n; i++) {
+        cin >> b[i];
+    }
+    
+    sort(b.begin() + 1, b.end(), greater<long long>());
+    
+    vector<long long> L(n + 1), R(n + 1);
+    long long curL = -INF, curR = INF;
+    
+    for (int i = 1; i <= n; i++) {
+        // Current K_{i-1} ranges over (0, curR - curL) for i > 1, or (-INF, INF) for i = 1
+        if (i == 1) {
+            curR = b[1];
+        } else if (curR - curL > b[i]) {
+            if (i % 2 == 1) {
+                curR = curL + b[i];
+            } else {
+                curL = curR - b[i];
+            }
+        }
+        L[i] = curL;
+        R[i] = curR;
+    }
+    
+    for (int j = 0; j < q; j++) {
+        long long k;
+        cin >> k;
+        
+        int lo = 1, hi = n, ans = 0;
+        while (lo <= hi) {
+            int mid = lo + (hi - lo) / 2;
+            if (L[mid] < k && k < R[mid]) {
+                ans = mid;
+                lo = mid + 1;
+            } else {
+                hi = mid - 1;
+            }
+        }
+        cout << ans << (j + 1 == q ? "" : " ");
+    }
+    cout << "\n";
 }
 
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    
+    int t;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
+    return 0;
+}
 ```
 
 ---
