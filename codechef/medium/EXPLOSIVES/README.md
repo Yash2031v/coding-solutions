@@ -67,45 +67,53 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:49:02.034Z  
+**Submitted:** 2026-12-09T15:51:20.308Z  
 
 ```c_cpp
-#include<bits/stdc++.h>
+#include <iostream>
+#include <vector>
+#include <algorithm>
 using namespace std;
+
 void solve() {
     int n, m;
-    cin >>n>>m;
+    cin >> n >> m;
+    
     vector<int> a(n);
     for (int i = 0; i < n; i++) {
         cin >> a[i];
     }
+    
     vector<int> b(m);
     for (int i = 0; i < m; i++) {
         cin >> b[i];
     }
     
+    sort(a.begin(), a.end());
     sort(b.rbegin(), b.rend());
-    int remaining_after_prefix = 0;
-    for (int x : a) {
-        if (x > b[0]) {
-            remaining_after_prefix++;
-        }
-    }
     
     long long total_power = 0;
-    for (int k = 1; k <= m; k++) {
-        total_power += b[k - 1];
-        if (total_power >= n || (total_power - b[0]) >= remaining_after_prefix) {
-            cout << k << "\n";
+    long long best_bonus = -1e18;
+    
+    for (int k = 0; k < m; k++) {
+        total_power += b[k];
+        
+        long long covered = upper_bound(a.begin(), a.end(), b[k]) - a.begin();
+        best_bonus = max(best_bonus, covered - b[k]);
+        
+        if (total_power >= n || total_power + best_bonus >= n) {
+            cout << k + 1 << "\n";
             return;
         }
     }
+    
     cout << -1 << "\n";
 }
 
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
+    
     int t;
     cin >> t;
     while (t--) {
