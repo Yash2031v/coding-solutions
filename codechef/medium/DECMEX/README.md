@@ -65,17 +65,54 @@ So the possible arrays are $[1, 2, 3]$, $[2, 2, 3]$, $[3, 2, 3]$, $[1, 3, 3]$ an
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:59:13.495Z  
+**Submitted:** 2026-12-09T16:16:54.016Z  
 
 ```c_cpp
-#include <bits/stdc++.h>
+#include<bits/stdc++.h>
 using namespace std;
-
-int main() {
-	// your code goes here
-
+const int MOD = 998244353;
+void solve() {
+    int n;
+    cin >> n;
+    vector<int> a(n + 1);
+    for (int i = 1; i <= n; i++) {
+        cin >> a[i];
+    }
+    vector<vector<int>> f(n + 2,vector<int>(n+2, 0));
+    vector<vector<int>> u(n + 2,vector<int>(n+2, 0));
+    for (int i = 1; i<= n+1; i++) {
+        f[i][i-1] = 1;
+    }
+    for (int l = n; l >= 1; l--) {
+        u[l][l-1] = 1;
+        int max_val = -1;
+        int q1 = l;
+        for (int r = l; r <= n; r++) {
+            if (a[r] > max_val) {
+                max_val = a[r];
+                q1 = r;
+            }
+            long long sum = 0;
+            for (int p = l - 1; p < r; p++) {
+                sum = (sum + 1LL * u[l][p] * f[p + 1][r - 1]) % MOD;
+            }
+            u[l][r] = sum;
+            f[l][r] =(1LL*u[l][q1]*f[q1+1][r])%MOD;
+        }
+    }
+    cout << f[1][n] << "\n";
 }
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
 
+    int t;
+    cin >> t;
+    while (t--) {
+        solve();
+    }
+    return 0;
+}
 ```
 
 ---
