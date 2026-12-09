@@ -64,7 +64,7 @@ So the customers leave in the order $2, 4, 1, 3$.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:14:15.393Z  
+**Submitted:** 2026-12-09T15:14:23.392Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
