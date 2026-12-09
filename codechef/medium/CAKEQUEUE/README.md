@@ -64,17 +64,36 @@ So the customers leave in the order $2, 4, 1, 3$.
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:14:23.392Z  
+**Submitted:** 2026-12-09T15:17:13.873Z  
 
 ```c_cpp
 #include <bits/stdc++.h>
 using namespace std;
 
-int main() {
-	// your code goes here
-
+void solve() {
+    int n;
+    cin >> n;
+    vector<pair<int, int>> customers(n);
+    for (int i=0;i<n;i++) {
+        cin>>customers[i].first;
+        customers[i].second  = i+1;
+    }
+    sort(customers.begin(), customers.end());
+    for (int i = 0; i < n; i++) {
+        cout << customers[i].second <<(i+1==n?"":" ");
+    }
+    cout <<"\n";
 }
-
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+    int t;
+    cin >> t;
+    while  (t--) {
+        solve();
+    }
+    return 0;
+}
 ```
 
 ---
