@@ -38,9 +38,9 @@ Explanation: The last row contains only the node 7.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 2 ms (beats 18.94%)  
-**Memory:** 25.6 MB (beats 12.38%)  
-**Submitted:** 2026-12-10T17:27:30.690Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 25 MB (beats 51.74%)  
+**Submitted:** 2026-12-10T17:32:32.632Z  
 
 ```cpp
 /**
@@ -61,19 +61,19 @@ public:
         if(root==NULL) return l;
         queue<TreeNode*>q;
         q.push(root);
+        int ans;
         while(!q.empty()){
             int Size = q.size();
-            vector<int>a;
+            
             for(int i=0;i<Size;i++){
                 TreeNode* node = q.front();
                 q.pop();
                 if(node->right != NULL) q.push(node->right);
                 if(node->left != NULL) q.push(node->left);
-                a.push_back(node->val);
+                ans=node->val;
             }
-            l = a.back();
         }
-        return l;
+        return ans;
     }
 };
 ```
