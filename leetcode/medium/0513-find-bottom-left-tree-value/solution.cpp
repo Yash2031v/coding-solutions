@@ -16,18 +16,18 @@ public:
         if(root==NULL) return l;
         queue<TreeNode*>q;
         q.push(root);
+        int ans;
         while(!q.empty()){
             int Size = q.size();
-            vector<int>a;
+            
             for(int i=0;i<Size;i++){
                 TreeNode* node = q.front();
                 q.pop();
                 if(node->right != NULL) q.push(node->right);
                 if(node->left != NULL) q.push(node->left);
-                a.push_back(node->val);
+                ans=node->val;
             }
-            l = a.back();
         }
-        return l;
+        return ans;
     }
 };
