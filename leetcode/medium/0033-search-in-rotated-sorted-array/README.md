@@ -14,8 +14,6 @@ You must write an algorithm with `O(log n)` runtime complexity.
 
  
 
-Original
-C++
  **Example 1:** 
 
 ```
@@ -54,8 +52,8 @@ Output: -1
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 15.1 MB (beats 45.81%)  
-**Submitted:** 2026-12-10T17:08:51.727Z  
+**Memory:** 15.1 MB (beats 78.11%)  
+**Submitted:** 2026-12-10T17:09:21.834Z  
 
 ```cpp
 class Solution {
