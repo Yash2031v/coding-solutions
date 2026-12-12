@@ -63,43 +63,32 @@ The array represents the integer 9999. Incrementing by one gives 9999 + 1 = 1000
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8.3 MB  
-**Submitted:** 2026-12-12T17:50:05.717Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 11.8 MB (beats 12.49%)  
+**Submitted:** 2026-12-12T17:57:25.733Z  
 
 ```cpp
 class Solution {
 public:
     vector<int> plusOne(vector<int>& digits) {
+        int n = digits.size();
         
-        long long a=0;
-        int count = 0;
-        for(long long x: digits){
-            a=a+x;
-            a=a*10;
-            if(x==9){
-                count++;
+        // Traverse from the last digit to the first
+        for (int i = n - 1; i >= 0; i--) {
+            if (digits[i] < 9) {
+                digits[i]++;
+                return digits; // No further carry needed
             }
-            
+            // If digit is 9, it becomes 0 and carry continues
+            digits[i] = 0;
         }
         
-        a=a/10;
-        a++;
-        int i = digits.size()-1;
-        if(count==i+1){
-            i++;
-            digits.resize(i+1);
-        }
-        
-        while(a>0){
-            digits[i]=a%10;
-            a/=10;
-            i--;
-        }
-        // digits[0]=a;
+        // If all digits were 9 (e.g., 99 -> 00), insert 1 at the front
+        digits.insert(digits.begin(), 1);
         return digits;
     }
 };
+
 ```
 
 ---
