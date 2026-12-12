@@ -1,32 +1,20 @@
 class Solution {
 public:
     vector<int> plusOne(vector<int>& digits) {
+        int n = digits.size();
         
-        long long a=0;
-        int count = 0;
-        for(long long x: digits){
-            a=a+x;
-            a=a*10;
-            if(x==9){
-                count++;
+        // Traverse from the last digit to the first
+        for (int i = n - 1; i >= 0; i--) {
+            if (digits[i] < 9) {
+                digits[i]++;
+                return digits; // No further carry needed
             }
-            
+            // If digit is 9, it becomes 0 and carry continues
+            digits[i] = 0;
         }
         
-        a=a/10;
-        a++;
-        int i = digits.size()-1;
-        if(count==i+1){
-            i++;
-            digits.resize(i+1);
-        }
-        
-        while(a>0){
-            digits[i]=a%10;
-            a/=10;
-            i--;
-        }
-        // digits[0]=a;
+        // If all digits were 9 (e.g., 99 -> 00), insert 1 at the front
+        digits.insert(digits.begin(), 1);
         return digits;
     }
 };
