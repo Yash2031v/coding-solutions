@@ -44,9 +44,9 @@ Given a linked list, swap every two adjacent nodes and return its head. You mus
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8.2 MB  
-**Submitted:** 2026-12-13T17:50:02.054Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 11.1 MB (beats 41.75%)  
+**Submitted:** 2026-12-13T17:50:15.260Z  
 
 ```cpp
 /**
