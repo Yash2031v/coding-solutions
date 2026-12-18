@@ -46,17 +46,15 @@ Explanation: The answer [[-2,4],[3,3]] would also be accepted.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 38 ms (beats 60.09%)  
-**Memory:** 61.6 MB (beats 96.08%)  
-**Submitted:** 2026-12-18T05:41:52.968Z  
+**Runtime:** 36 ms (beats 67.74%)  
+**Memory:** 61.7 MB (beats 92.69%)  
+**Submitted:** 2026-12-18T05:43:23.161Z  
 
 ```cpp
 class Solution {
 public:
     static bool cmp(vector<int>&p,vector<int>&q){
-        int x = (p[0]*p[0]) + (p[1]*p[1]);
-        int y = (q[0]*q[0]) + (q[1]*q[1]);
-        if(x<y){
+        if((p[0]*p[0]) + (p[1]*p[1])<(q[0]*q[0]) + (q[1]*q[1])){
             return true;
         }
         else{
