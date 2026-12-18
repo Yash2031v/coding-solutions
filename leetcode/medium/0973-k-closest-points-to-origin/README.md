@@ -46,9 +46,9 @@ Explanation: The answer [[-2,4],[3,3]] would also be accepted.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 34 ms (beats 76.83%)  
-**Memory:** 64.8 MB (beats 85.34%)  
-**Submitted:** 2026-12-17T14:28:40.058Z  
+**Runtime:** 37 ms (beats 63.60%)  
+**Memory:** 61.5 MB (beats 96.08%)  
+**Submitted:** 2026-12-18T05:36:54.474Z  
 
 ```cpp
 class Solution {
@@ -67,10 +67,8 @@ public:
     vector<vector<int>> kClosest(vector<vector<int>>& points, int k) {
         vector<vector<int>>ans;
         sort(points.begin(),points.end(),cmp);
-        for(int i=0;i<k;i++){
-            ans.push_back(points[i]);
-        }
-        return ans;
+        points.erase(points.begin()+k, points.end());
+        return points;
         
     }
 };
