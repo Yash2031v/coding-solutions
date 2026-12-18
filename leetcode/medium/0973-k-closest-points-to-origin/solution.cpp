@@ -14,7 +14,8 @@ public:
     vector<vector<int>> kClosest(vector<vector<int>>& points, int k) {
         vector<vector<int>>ans;
         sort(points.begin(),points.end(),cmp);
-        points.erase(points.begin()+k, points.end());
+        // points.erase(points.begin()+k, points.end());
+        points.resize(k);
         return points;
         
     }
