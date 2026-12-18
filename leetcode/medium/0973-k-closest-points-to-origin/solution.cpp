@@ -1,9 +1,7 @@
 class Solution {
 public:
     static bool cmp(vector<int>&p,vector<int>&q){
-        int x = (p[0]*p[0]) + (p[1]*p[1]);
-        int y = (q[0]*q[0]) + (q[1]*q[1]);
-        if(x<y){
+        if((p[0]*p[0]) + (p[1]*p[1])<(q[0]*q[0]) + (q[1]*q[1])){
             return true;
         }
         else{
