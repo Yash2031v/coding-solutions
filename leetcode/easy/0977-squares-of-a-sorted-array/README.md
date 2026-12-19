@@ -43,21 +43,18 @@ Output: [4,9,9,49,121]
 ## Solution
 
 **Language:** C++  
-**Runtime:** 16 ms (beats 7.38%)  
-**Memory:** 31.3 MB (beats 9.81%)  
-**Submitted:** 2026-12-19T17:39:25.221Z  
+**Runtime:** 10 ms (beats 13.53%)  
+**Memory:** 30.2 MB (beats 72.52%)  
+**Submitted:** 2026-12-19T17:40:03.178Z  
 
 ```cpp
 class Solution {
 public:
-    static bool cpm(int &p,int &q){
-        return (p<q);
-    }
     vector<int> sortedSquares(vector<int>& nums) {
         for(int &x : nums){
             x = x*x;
         }
-        sort(nums.begin(),nums.end(),cpm);
+        sort(nums.begin(),nums.end());
         return nums;
     }
 };
