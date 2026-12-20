@@ -3,7 +3,7 @@ public:
     int maxArea(vector<int>& height) {
         int l = 0;
         int r = height.size()-1;
-        int Max = INT_MIN;
+        int Max = 0;
         int MIN = 0;
         while(l<r){
             MIN = min(height[l],height[r]);
@@ -14,7 +14,6 @@ public:
             else {
                 r--;
             }
-
         }
         return Max;
     }
