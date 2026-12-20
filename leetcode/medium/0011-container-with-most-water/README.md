@@ -45,8 +45,8 @@ Output: 1
 
 **Language:** C++  
 **Runtime:** 2 ms (beats 40.51%)  
-**Memory:** 62.8 MB (beats 73.14%)  
-**Submitted:** 2026-12-20T17:47:25.703Z  
+**Memory:** 62.8 MB (beats 41.91%)  
+**Submitted:** 2026-12-20T17:48:31.298Z  
 
 ```cpp
 class Solution {
@@ -54,7 +54,7 @@ public:
     int maxArea(vector<int>& height) {
         int l = 0;
         int r = height.size()-1;
-        int Max = INT_MIN;
+        int Max = 0;
         int MIN = 0;
         while(l<r){
             MIN = min(height[l],height[r]);
@@ -65,7 +65,6 @@ public:
             else {
                 r--;
             }
-
         }
         return Max;
     }
