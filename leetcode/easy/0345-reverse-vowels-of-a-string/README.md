@@ -38,32 +38,38 @@ The vowels in `s` are `['I', 'e', 'e', 'A']`. On reversing the vowels, s becomes
 ## Solution
 
 **Language:** C++  
-**Runtime:** 2 ms (beats 53.68%)  
-**Memory:** 10.2 MB (beats 55.61%)  
-**Submitted:** 2026-12-22T17:33:27.845Z  
+**Runtime:** 3 ms (beats 31.02%)  
+**Memory:** 10.3 MB (beats 37.27%)  
+**Submitted:** 2026-12-22T17:34:55.817Z  
 
 ```cpp
+
 class Solution {
 public:
     string reverseVowels(string s) {
-        int l = 0;
-        int r = s.size()-1;
-        string vowel = "aAeEiIoOuU";
-        while(l<r){
-            while (l < r && vowel.find(s[l]) == string::npos) {
-                l++;
-            }
-            while (l < r && vowel.find(s[r]) == string::npos) {
-                r--;
-            }
-            swap(s[l], s[r]);
-            l++;
-            r--;
-        }
-        return s;
+        int left = 0, right = s.size() - 1;
 
+        auto isVowel = [](char c) {
+            return string("aeiouAEIOU").find(c) != string::npos;
+        };
+
+        while (left < right) {
+            while (left < right && !isVowel(s[left]))
+                left++;
+
+            while (left < right && !isVowel(s[right]))
+                right--;
+
+            swap(s[left], s[right]);
+
+            left++;
+            right--;
+        }
+
+        return s;
     }
 };
+
 ```
 
 ---
