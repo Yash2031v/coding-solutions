@@ -1,21 +1,26 @@
+
 class Solution {
 public:
     string reverseVowels(string s) {
-        int l = 0;
-        int r = s.size()-1;
-        string vowel = "aAeEiIoOuU";
-        while(l<r){
-            while (l < r && vowel.find(s[l]) == string::npos) {
-                l++;
-            }
-            while (l < r && vowel.find(s[r]) == string::npos) {
-                r--;
-            }
-            swap(s[l], s[r]);
-            l++;
-            r--;
-        }
-        return s;
+        int left = 0, right = s.size() - 1;
 
+        auto isVowel = [](char c) {
+            return string("aeiouAEIOU").find(c) != string::npos;
+        };
+
+        while (left < right) {
+            while (left < right && !isVowel(s[left]))
+                left++;
+
+            while (left < right && !isVowel(s[right]))
+                right--;
+
+            swap(s[left], s[right]);
+
+            left++;
+            right--;
+        }
+
+        return s;
     }
 };
