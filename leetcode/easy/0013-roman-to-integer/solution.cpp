@@ -1,70 +1,23 @@
 class Solution {
 public:
-    int ToNumsF(char ch){
-        if(ch=='I'){
-            return 4;
-        }
-        if(ch=='X'){
-            return 40;
-        }
-        if(ch=='C'){
-            return 400;
-        }
-        return 0;
-    }
-    int ToNums(char ch){
-        if(ch=='I'){
-            return 9;
-        }
-        if(ch=='C'){
-            return 900;
-        }
-        if(ch=='X'){
-            return 90;
-        }
-        return 0;
-    }
-    int ToNum(char ch){
-        if(ch=='I'){
-            return 1;
-        }
-        if(ch=='V'){
-            return 5;
-        }
-        if(ch=='X'){
-            return 10;
-        }
-        if(ch=='L'){
-            return 50;
-        }
-        if(ch=='C'){
-            return 100;
-        }
-        if(ch=='D'){
-            return 500;
-        }
-        if(ch=='M'){
-            return 1000;
-        }
-        return 0;
-    }
     int romanToInt(string s) {
-        int sum=0;
-        for(int i=0;i<s.size();i++){
-            if(ToNum(s[i])<ToNum(s[i+1])){
-                if(ToNum(s[i+1])==5||ToNum(s[i+1])==50||ToNum(s[i+1])==500){
-                    sum = sum + ToNumsF(s[i]);
-                    i++;
-                }
-                else{
-                    sum = sum + ToNums(s[i]);
-                    i++;
-                }
-            }
-            else{
-                sum = sum + ToNum(s[i]);
+        unordered_map<char, int> roman = {
+            {'I', 1}, {'V', 5}, {'X', 10}, 
+            {'L', 50}, {'C', 100}, {'D', 500}, {'M', 1000}
+        };
+        
+        int total = 0;
+        int n = s.length();
+        
+        for (int i = 0; i < n; i++) {
+            // If the current value is smaller than the next value, subtract it
+            if (i + 1 < n && roman[s[i]] < roman[s[i + 1]]) {
+                total -= roman[s[i]];
+            } else {
+                total += roman[s[i]];
             }
         }
-        return sum;
+        
+        return total;
     }
 };
